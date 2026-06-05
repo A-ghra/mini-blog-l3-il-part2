@@ -65,12 +65,37 @@ Dynamisez la page d'accueil en récupérant les données réelles depuis la base
    ```
 
 3. Afficher les **statistiques réelles** (nombre total d'articles, de catégories et de commentaires) dans la section des stats de la page d'accueil.
+Controller (MainController@ind
+```php use App\Models\Post;
+use App\Models\Category;
+use App\Models\Comment;
 
+public function index()
+{
+    $stats = [
+        'posts' => Post::count(),
+        'categories' => Category::count(),
+        'comments' => Comment::count(),
+    ];
+
+    return view('public.index', compact('stats'));
+}
+```
+Blade (resources/views/public/index.blade.php)
+```php <div class="stat">
+    <p>Articles : {{ $stats['posts'] }}</p>
+    <p>Catégories : {{ $stats['categories'] }}</p>
+    <p>Commentaires : {{ $stats['comments'] }}</p>
+</div>
+```
 **Questions :**
 
-1. Comment passe-t-on plusieurs variables à une vue depuis un contrôleur en une seule instruction ?
-2. Dans la vue Blade, comment affiche-t-on la valeur d'une variable avec protection contre les failles XSS ?
-3. Qu'est-ce que la directive `@foreach` en Blade et comment l'utilise-t-on pour afficher une liste d'articles ?
+1. Comment passe-t-on plusieurs variables à une vue depuis un contrôleur en une seule instruction ?   ```php return view('public.index', compact('articles', 'categories', 'totalPosts'));```
+2. Dans la vue Blade, comment affiche-t-on la valeur d'une variable avec protection contre les failles XSS ?```php {{ $article->title }}```
+3. Qu'est-ce que la directive `@foreach` en Blade et comment l'utilise-t-on pour afficher une liste d'articles ?```php @foreach ($articles as $article)
+    <h2>{{ $article->title }}</h2>
+    <p>{{ $article->body }}</p>
+@endforeach```
 
 ---
 
@@ -95,9 +120,22 @@ Dynamisez la page de liste des articles.
 **Questions :**
 
 1. Quelle est la différence entre `Post::all()` et `Post::limit(10)->orderByDesc('id')->get()` ? Quand préfère-t-on l'une ou l'autre ?
-2. Comment compte-t-on le nombre total d'enregistrements d'un modèle en Eloquent ?
-3. Comment utilise-t-on `@forelse` en Blade et en quoi est-il plus pratique que `@foreach` lorsqu'une collection peut être vide ?
+Post::all() récupère tous les enregistrements de la table sans aucune condition ni limite. C'est pratique pour les petites tables, mais dangereux sur les grandes : si la table contient 100 000 articles, tout sera chargé en mémoire.
 
+Post::limit(10)->orderByDesc('id')->get() récupère uniquement les 10 derniers articles triés par identifiant décroissant. On préfère cette forme dès que la table peut grossir ou qu'on veut un affichage ordonné et limité, ce qui est le cas courant en production.
+2. Comment compte-t-on le nombre total d'enregistrements d'un modèle en Eloquent ? 
+On utilise la méthode count() directement sur le modèle :
+```php $totalPosts = Post::count();```
+
+3. Comment utilise-t-on `@forelse` en Blade et en quoi est-il plus pratique que `@foreach` lorsqu'une collection peut être vide ?
+@forelse combine une boucle et un cas vide en un seul bloc :
+
+```php @forelse ($articles as $article)
+    <p>{{ $article->title }}</p>
+@empty
+    <p>Aucun article disponible.</p>
+@endforelse
+```
 ---
 
 ### Question 3 — Page Catégories (publique)
@@ -123,6 +161,14 @@ Dynamisez la page à propos.
 **Tâches :**
 
 1. Afficher les **statistiques réelles** (nombre total d'articles, de catégories, d'utilisateurs ou de commentaires) dans la section statistiques.
+Comment définit-on une relation hasMany entre un modèle Category et un modèle Post en Eloquent ?
+
+On ajoute une méthode dans le modèle Category qui retourne $this->hasMany(Post::class) :
+```php // app/Models/Category.php
+public function posts()
+{
+    return $this->hasMany(Post::class);
+}```
 
 2. Lister **tous les utilisateurs** dans la section équipe.
 
@@ -132,9 +178,37 @@ Dynamisez la page à propos.
 
 **Questions :**
 
-1. Le modèle `User` existe déjà par défaut dans Laravel — dans quel fichier se trouve-t-il et quels attributs contient-il par défaut ?
-2. Comment affiche-t-on conditionnellement un élément dans Blade — par exemple, n'afficher la liste des utilisateurs que si elle n'est pas vide ?
-3. Qu'est-ce que la directive `@empty` en Blade ?
+1. Le modèle `User` existe déjà par défaut dans Laravel — dans quel fichier se trouve-t-il et quels attributs contient-il par défaut ?app/Models/User.php
+```php protected $fillable = [
+    'name',
+    'email',
+    'password',
+];
+protected $hidden = [
+    'password',
+    'remember_token',
+];
+protected $casts = [
+    'email_verified_at' => 'datetime',
+    'password' => 'hashed',
+];
+```
+2. Comment affiche-t-on conditionnellement un élément dans Blade — par exemple, n'afficher la liste des utilisateurs que si elle n'est pas vide ?Si la liste n’est pas vide :
+```php
+@forelse($users as $user)
+    <p>{{ $user->name }}</p>
+@empty
+    <p>Aucun utilisateur trouvé</p>
+@endforelse
+```
+3. Qu'est-ce que la directive `@empty` en Blade ?Définition :
+
+@empty sert à gérer le cas où une collection est vide dans un @forelse.
+@forelse($users as $user)
+    <p>{{ $user->name }}</p>
+@empty
+    <p>Liste vide</p>
+@endforelse
 
 ---
 
@@ -147,6 +221,7 @@ Dynamisez la page principale du tableau de bord.
 1. Afficher les **statistiques réelles** dans les 4 cartes de statistiques (nombre d'articles, commentaires, utilisateurs, catégories).
 
 2. Afficher les **7 derniers articles** dans le tableau de la section "Articles récents".
+```php $recentArticles = Post::limit(7)->orderByDesc('id')->get();```
 
 **Questions :**
 
@@ -166,9 +241,7 @@ Dynamisez la page de gestion des articles dans le dashboard.
 
 **Questions :**
 
-1. Comment récupérer les articles **avec leur catégorie associée** en une seule requête Eloquent (sans faire de requête supplémentaire pour chaque article) ?
-2. Comment affiche-t-on le nom de la catégorie d'un article dans Blade si la relation `belongsTo` est définie sur le modèle `Post` ?
-3. Qu'est-ce qu'un **accesseur** (`get...Attribute`) en Eloquent et dans quel cas pourrait-il être utile ici ?
+$recentArticles = Post::limit(7)->orderByDesc('id')->get();
 
 ---
 

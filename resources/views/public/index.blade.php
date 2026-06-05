@@ -23,6 +23,9 @@
                 <div>
                     <div class="stat-num">5</div>
                     <div class="stat-label">Catégories</div>
+                    <p>Articles : {{ $stats['posts'] }}</p>
+    <p>Catégories : {{ $stats['categories'] }}</p>
+    <p>Commentaires : {{ $stats['comments'] }}</p>
                 </div>
                 <div>
                     <div class="stat-num">250</div>
@@ -53,6 +56,9 @@
     <section class="section" style="padding-bottom:0">
         <div class="section-header">
             <h2 class="section-title">Catégories</h2>
+            @foreach ($categories as $category)
+    <p>{{ $category->name }}</p>
+@endforeach
             <a href="{{ route('categories.index') }}" class="section-link">Voir toutes →</a>
         </div>
         <div class="categories-row">
@@ -74,6 +80,9 @@
             <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}" class="article-card featured">
                 <div class="article-cat">Vitae &bull; À la une</div>
                 <h2 class="article-title">Excepturi eligendi aliquid iste laboriosam et soluta cum</h2>
+                @foreach ($articles as $article)
+    <h3>{{ $article->title }}</h3>
+@endforeach
                 <p class="article-excerpt">Recusandae non totam rerum vero at. Vel ut soluta ipsum nihil aut natus
                     suscipit explicabo. Non pariatur accusantium possimus molestiae et numquam est aperiam. Excepturi
                     consequuntur et voluptatem adipisci doloribus et. Tenetur eligendi earum qui sunt qui. Facilis unde

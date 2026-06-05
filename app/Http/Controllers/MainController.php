@@ -1,40 +1,86 @@
 <?php
+namespace App\Http\ControllersHttp;
 
-namespace App\Http\Controllers;
-
+use App\Http\Controllers\Controller;
+use App\Models\Post;
+use App\Models\Category;
+use App\Models\Comment;
+use App\Models\User;
 class MainController extends Controller
 {
-    /** Route : GET / — nom : home — Vue : public/index.blade.php */
-    public function index()
-    {
-        return view('public.index');
-    }
+public function index()
+{
+    $articles = Post::orderByDesc('id')->limit(3)->get();
 
-    /** Route : GET /articles — nom : articles.index */
-    public function articles()
-    {
-        return view('public.articles');
-    }
+    $categories = Category::limit(5)->get();
 
-    /**
-     * Route : GET /articles/{slug} — nom : articles.show
-     
-     */
-    public function article(string $slug)
-    {
-       
-        return view('public.article', compact('slug'));
-    }
+    $stats = [
+        'posts' => Post::count(),
+        'categories' => Category::count(),
+        'comments' => Comment::count(),
+    ];
 
-    /** Route : GET /categories — nom : categories.index */
-    public function categories()
-    {
-        return view('public.categories');
-    }
+    
+{
+    $articles = Post::limit(3)->orderByDesc('id')->get();
+    $categories = Category::limit(5)->get();
 
-    /** Route : GET /about — nom : about */
-    public function about()
-    {
-        return view('public.about');
-    }
+    $stats = [
+        'posts' => Post::count(),
+        'categories' => Category::count(),
+        'comments' => Comment::count(),
+    ];
+
+    return view('public.index', compact('articles', 'categories', 'stats'));
+}
+    
+}
+public function articles()
+{
+    $articles = Post::with('category')
+        ->orderByDesc('id')
+        ->limit(10)
+        ->get();
+
+    $categories = Category::all();
+
+    $totalPosts = Post::count();
+    $totalCategories = Category::count();
+
+    return view(
+        'public.articles',
+        compact(
+            'articles',
+            'categories',
+            'totalPosts',
+            'totalCategories'
+        )
+    );
+}
+public function categories()
+{
+    $categories = Category::withCount('posts')->get();
+
+    return view(
+        'public.categories',
+        compact('categories')
+    );
+}
+public function about()
+{
+    $users = User::all();
+
+    $stats = [
+        'posts' => Post::count(),
+        'categories' => Category::count(),
+        'comments' => Comment::count(),
+        'users' => User::count(),
+    ];
+
+    return view(
+        'public.about',
+        compact('users', 'stats')
+    );
+}
+
 }
