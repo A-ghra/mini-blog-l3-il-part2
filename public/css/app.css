@@ -1,0 +1,48 @@
+:root {
+    --brand-primary: #0d6efd;
+    --brand-dark: #1a1d29;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.hero-gradient {
+    background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+}
+
+.vehicle-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+}
+
+.footer-link:hover { color: #fff; }
+
+.auth-card {
+    border: none;
+    border-radius: 0.75rem;
+}
+
+.img-preview {
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}

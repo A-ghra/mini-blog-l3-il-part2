@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => rtrim((string) env('APP_URL', 'https://passage-welcome-riding-periodically.trycloudflare.com'), '/'),
 
     /*
     |--------------------------------------------------------------------------
