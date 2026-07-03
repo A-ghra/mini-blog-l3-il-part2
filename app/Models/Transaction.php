@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\TransactionStatus;
+use App\Helpers\CurrencyHelper;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -26,6 +27,13 @@ class Transaction extends Model
             'metadata' => 'array',
             'payload' => 'array',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Transaction $transaction): void {
+            $transaction->currency = CurrencyHelper::CODE;
+        });
     }
 
     public function isFinal(): bool

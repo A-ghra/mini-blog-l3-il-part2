@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\PaymentStatus;
 use App\Enums\TransactionStatus;
+use App\Helpers\CurrencyHelper;
 use App\Events\PaymentCompleted;
 use App\Exceptions\LabPayException;
 use App\Models\Payment;
@@ -31,7 +32,7 @@ class MpesaService
 
         $reference = 'MP-'.strtoupper(Str::random(12));
         $normalizedPhone = $this->normalizePhone($phone);
-        $currency = config('services.mpesa.currency', 'KES');
+        $currency = CurrencyHelper::CODE;
 
         $payment = Payment::create([
             'reference' => $reference,

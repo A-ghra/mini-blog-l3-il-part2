@@ -13,6 +13,7 @@ use App\Services\LabPayService;
 use App\Services\PaymentGatewayService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
@@ -114,6 +115,8 @@ class PaymentController extends Controller
             'reference' => $transaction->reference,
             'labpay_reference' => $transaction->labpay_reference,
             'message' => $transaction->message,
+            'currency' => \App\Helpers\CurrencyHelper::CODE,
+            'amount_formatted' => format_cdf($transaction->amount),
             'receipt_url' => $payment?->receipt_path && $transaction->status->value === 'success'
                 ? route('pdf.receipt', $payment)
                 : null,
@@ -142,6 +145,8 @@ class PaymentController extends Controller
             'reference' => $payment->reference,
             'labpay_reference' => $payment->labpay_reference ?? $transaction?->labpay_reference,
             'message' => $transaction?->message,
+            'currency' => \App\Helpers\CurrencyHelper::CODE,
+            'amount_formatted' => $transaction ? format_cdf($transaction->amount) : format_cdf($payment->amount),
             'receipt_url' => $payment->receipt_path
                 ? route('pdf.receipt', $payment)
                 : null,

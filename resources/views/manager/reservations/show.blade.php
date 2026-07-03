@@ -10,7 +10,7 @@
             <h5>{{ $reservation->vehicle->title }}</h5>
             <p class="text-muted">Client: {{ $reservation->client->name }} | Propriétaire: {{ $reservation->owner->name }}</p>
             <p>Période: {{ $reservation->start_date->format('d/m/Y') }} → {{ $reservation->end_date->format('d/m/Y') }} ({{ $reservation->days }} jours)</p>
-            <p>Total: <strong>{{ number_format($reservation->total_amount, 2) }} $</strong> | Caution: {{ number_format($reservation->deposit_amount, 2) }} $</p>
+            <p>Total: <strong>{{ format_cdf($reservation->total_amount) }}</strong> | Caution: {{ format_cdf($reservation->deposit_amount) }}</p>
         </div></div>
         @if($reservation->contract)
         <div class="card border-0 shadow-sm"><div class="card-body">

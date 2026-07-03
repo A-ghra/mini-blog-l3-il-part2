@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Helpers\CurrencyHelper;
 use App\Models\Contract;
 use App\Models\Reservation;
 use App\Models\User;
@@ -84,9 +85,9 @@ class ContractService
             "VÉHICULE: {$v->title} - {$v->brand->name} {$v->model} ({$v->plate_number})",
             "PÉRIODE: du {$reservation->start_date->format('d/m/Y')} au {$reservation->end_date->format('d/m/Y')}",
             "DURÉE: {$reservation->days} jour(s)",
-            "TARIF JOURNALIER: {$reservation->daily_rate} USD",
-            "MONTANT TOTAL: {$reservation->total_amount} USD",
-            "CAUTION: {$reservation->deposit_amount} USD",
+            "TARIF JOURNALIER: ".CurrencyHelper::format($reservation->daily_rate),
+            "MONTANT TOTAL: ".CurrencyHelper::format($reservation->total_amount),
+            "CAUTION: ".CurrencyHelper::format($reservation->deposit_amount),
         ]);
     }
 

@@ -19,7 +19,6 @@
 <body>
     @php
         $transaction = $payment->transactions()->latest()->first();
-        $currency = $transaction?->currency ?? ($payment->metadata['currency'] ?? 'USD');
         $phone = $transaction?->phone ?? ($payment->metadata['phone'] ?? null);
         $provider = $transaction?->provider ?? ($payment->metadata['provider'] ?? 'LabPay');
         $labpayRef = $transaction?->labpay_reference ?? $payment->labpay_reference;
@@ -50,7 +49,7 @@
 
     <div class="amount-box">
         <div>Montant payé</div>
-        <div class="amount">{{ number_format($payment->amount, 2, ',', ' ') }} {{ $currency }}</div>
+        <div class="amount">{{ format_cdf($payment->amount) }}</div>
     </div>
 
     <div style="text-align:center;">

@@ -63,7 +63,7 @@
                     <span class="input-group-text">CDF</span>
                 </div>
                 @error('amount')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
-                <div class="form-text">Montant maximum autorisé : <strong>{{ number_format($maxDeposit, 0, ',', ' ') }} CDF</strong></div>
+                <div class="form-text">Montant maximum autorisé : <strong>{{ format_cdf($maxDeposit) }}</strong></div>
             </div>
 
             <button type="submit" class="btn btn-success btn-lg w-100" id="labpay-submit-btn" disabled>

@@ -5,7 +5,7 @@
 @section('content')
 <p>Bonjour <strong>{{ $payment->user->name }}</strong>,</p>
 <p>Nous confirmons la réception de votre paiement.</p>
-<div class="otp-code" style="color:#198754;background:#d1e7dd;">{{ number_format($payment->amount, 2, ',', ' ') }} €</div>
+<div class="otp-code" style="color:#198754;background:#d1e7dd;">{{ format_cdf($payment->amount) }}</div>
 <div class="info-box">
     <table>
         <tr><td>Référence paiement</td><td><strong>{{ $payment->reference }}</strong></td></tr>

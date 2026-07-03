@@ -56,7 +56,7 @@
                 <div class="d-flex justify-content-between">
                     <div>
                         <p class="text-muted small mb-1">Revenus</p>
-                        <h2 class="h3 fw-bold mb-0">{{ number_format($stats['revenue'], 0, ',', ' ') }} {{ $currency }}</h2>
+                        <h2 class="h3 fw-bold mb-0">{{ format_cdf($stats['revenue']) }}</h2>
                     </div>
                     <div class="rounded-circle bg-warning bg-opacity-10 p-3">
                         <i class="bi bi-currency-dollar text-warning fs-4"></i>
@@ -187,7 +187,7 @@
                             <span class="fw-semibold small">{{ $txn->reference }}</span>
                             <span class="badge bg-{{ $txn->status->badgeClass() }}">{{ $txn->status->label() }}</span>
                         </div>
-                        <div class="small text-muted">{{ $txn->user?->name }} · {{ number_format($txn->amount, 0) }} {{ $currency }}</div>
+                        <div class="small text-muted">{{ $txn->user?->name }} · {{ format_cdf($txn->amount) }}</div>
                     </div>
                 @empty
                     <div class="list-group-item text-muted small">Aucune transaction.</div>
@@ -227,7 +227,7 @@
         data: {
             labels: monthLabels,
             datasets: [{
-                label: 'Revenus ({{ $currency }})',
+                label: 'Revenus (CDF)',
                 data: revenueValues,
                 backgroundColor: 'rgba(13, 110, 253, 0.7)',
                 borderColor: 'rgb(13, 110, 253)',
@@ -241,7 +241,7 @@
             scales: {
                 y: {
                     beginAtZero: true,
-                    ticks: { callback: (v) => v.toLocaleString('fr-FR') + ' {{ $currency }}' }
+                    ticks: { callback: (v) => v.toLocaleString('fr-FR') + ' CDF' }
                 }
             }
         }

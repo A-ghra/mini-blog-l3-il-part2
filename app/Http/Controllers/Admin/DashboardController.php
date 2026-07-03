@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\PaymentStatus;
+use App\Enums\VehicleStatus;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
+use App\Models\Contract;
 use App\Models\Payment;
 use App\Models\Reservation;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Models\Vehicle;
-use App\Enums\PaymentStatus;
-use App\Enums\VehicleStatus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -18,8 +19,6 @@ class DashboardController extends Controller
 {
     public function index(): View
     {
-        $currency = \App\Models\Setting::get('app_currency', 'USD');
-
         $stats = [
             'users' => User::count(),
             'vehicles' => Vehicle::count(),
@@ -27,7 +26,7 @@ class DashboardController extends Controller
             'reservations' => Reservation::count(),
             'revenue' => Payment::where('status', PaymentStatus::Completed)->sum('amount'),
             'payments' => Payment::count(),
-            'contracts' => \App\Models\Contract::count(),
+            'contracts' => Contract::count(),
         ];
 
         $monthlyRevenue = Payment::where('status', PaymentStatus::Completed)
@@ -46,7 +45,7 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact(
             'stats', 'monthlyRevenue', 'recentUsers',
             'recentReservations', 'recentTransactions',
-            'recentActivities', 'alerts', 'currency'
+            'recentActivities', 'alerts'
         ));
     }
 }

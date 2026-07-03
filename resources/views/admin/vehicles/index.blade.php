@@ -34,7 +34,7 @@
                     <td>{{ $vehicle->title }}</td>
                     <td>{{ $vehicle->owner->name }}</td>
                     <td>{{ $vehicle->brand->name }}</td>
-                    <td>{{ number_format($vehicle->price_per_day, 2, ',', ' ') }} €</td>
+                    <td>{{ format_cdf($vehicle->price_per_day) }}</td>
                     <td><span class="badge bg-{{ $vehicle->status->badgeClass() }}">{{ $vehicle->status->label() }}</span></td>
                     <td><span class="badge bg-{{ $vehicle->is_available ? 'success' : 'secondary' }}">{{ $vehicle->is_available ? 'Oui' : 'Non' }}</span></td>
                     <td class="text-end">

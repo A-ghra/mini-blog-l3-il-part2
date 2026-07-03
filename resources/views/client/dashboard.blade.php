@@ -43,7 +43,7 @@
                 <div class="rounded-circle bg-info bg-opacity-10 p-3"><i class="bi bi-cash-stack text-info fs-3"></i></div>
                 <div>
                     <p class="text-muted small mb-0">Revenus générés</p>
-                    <h2 class="h3 fw-bold mb-0">{{ number_format($vehicleStats['revenue'], 0, ',', ' ') }} €</h2>
+                    <h2 class="h3 fw-bold mb-0">{{ format_cdf($vehicleStats['revenue']) }}</h2>
                 </div>
             </div>
         </div>
@@ -79,7 +79,7 @@
                 <div class="rounded-circle bg-primary bg-opacity-10 p-3"><i class="bi bi-wallet2 text-primary fs-3"></i></div>
                 <div>
                     <p class="text-muted small mb-0">Paiements effectués</p>
-                    <h2 class="h3 fw-bold mb-0">{{ number_format($stats['payments'], 0, ',', ' ') }} €</h2>
+                    <h2 class="h3 fw-bold mb-0">{{ format_cdf($stats['payments']) }}</h2>
                 </div>
             </div>
         </div>
@@ -108,7 +108,7 @@
                                     <div class="fw-semibold">{{ $vehicle->brand?->name }} {{ $vehicle->model }}</div>
                                     <div class="small text-muted">{{ $vehicle->title }}</div>
                                 </td>
-                                <td>{{ number_format($vehicle->price_per_day, 2, ',', ' ') }} €</td>
+                                <td>{{ format_cdf($vehicle->price_per_day) }}</td>
                                 <td><span class="badge bg-{{ $vehicle->status->badgeClass() }}">{{ $vehicle->status->label() }}</span></td>
                                 <td class="text-end">
                                     <div class="btn-group btn-group-sm">

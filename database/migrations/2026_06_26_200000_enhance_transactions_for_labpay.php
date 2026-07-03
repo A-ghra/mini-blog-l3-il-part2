@@ -10,7 +10,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('transactions', function (Blueprint $table) {
-            $table->string('currency', 3)->default('USD')->after('amount');
+            $table->string('currency', 3)->default('CDF')->after('amount');
             $table->string('phone', 20)->nullable()->after('currency');
             $table->string('transaction_labpay_id')->nullable()->after('phone');
             $table->string('labpay_reference')->nullable()->index()->after('transaction_labpay_id');

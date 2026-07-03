@@ -162,13 +162,13 @@
         </div>
 
         <div class="col-md-4">
-            <label for="price_per_day" class="form-label">Prix / jour (€) <span class="text-danger">*</span></label>
+            <label for="price_per_day" class="form-label">Prix / jour (CDF) <span class="text-danger">*</span></label>
             <input type="number" name="price_per_day" id="price_per_day" class="form-control @error('price_per_day') is-invalid @enderror" value="{{ old('price_per_day', $vehicle?->price_per_day) }}" min="1" step="0.01" required>
             @error('price_per_day')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
         <div class="col-md-4">
-            <label for="deposit_amount" class="form-label">Caution (€) <span class="text-danger">*</span></label>
+            <label for="deposit_amount" class="form-label">Caution (CDF) <span class="text-danger">*</span></label>
             <input type="number" name="deposit_amount" id="deposit_amount" class="form-control @error('deposit_amount') is-invalid @enderror" value="{{ old('deposit_amount', $vehicle?->deposit_amount) }}" min="0" step="0.01" required>
             @error('deposit_amount')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>

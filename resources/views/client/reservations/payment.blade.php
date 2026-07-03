@@ -19,8 +19,7 @@
                 <div class="alert alert-info">
                     <div class="fw-semibold mb-1">Montant de la caution</div>
                     <div class="display-6 text-primary">
-                        {{ number_format($pendingPayment?->amount ?? $reservation->deposit_amount, 0, ',', ' ') }}
-                        {{ $transaction?->currency ?? 'CDF' }}
+                        {{ format_cdf($pendingPayment?->amount ?? $reservation->deposit_amount) }}
                     </div>
                 </div>
 

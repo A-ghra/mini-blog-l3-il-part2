@@ -29,7 +29,7 @@ LABPAY_BASE_URL=https://api.labyrinthe-rdc.com
 LABPAY_TOKEN=votre_token_api_labpay
 LABPAY_CALLBACK_URL="${APP_URL}/payment/callback"
 LABPAY_PROVIDER=mpesa
-LABPAY_CURRENCY=USD
+LABPAY_CURRENCY=CDF
 LABPAY_COUNTRY=CD
 LABPAY_TIMEOUT=30
 LABPAY_WEBHOOK_SECRET=
@@ -42,7 +42,7 @@ LABPAY_WEBHOOK_SECRET=
 | `LABPAY_BASE_URL` | URL de base de l'API (`https://api.labyrinthe-rdc.com`) |
 | `LABPAY_CALLBACK_URL` | Dérivé automatiquement de `APP_URL` via `${APP_URL}/payment/callback` |
 | `LABPAY_PROVIDER` | Fournisseur par défaut : `mpesa`, `airtel`, `orange` |
-| `LABPAY_CURRENCY` | `USD` ou `CDF` |
+| `LABPAY_CURRENCY` | `CDF` (seule devise supportée) |
 | `LABPAY_COUNTRY` | Code pays (`CD` pour RDC) |
 | `LABPAY_WEBHOOK_SECRET` | Secret HMAC optionnel pour sécuriser le callback |
 

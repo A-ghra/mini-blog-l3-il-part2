@@ -3,8 +3,6 @@
 @section('title', 'Paiement '.$payment->reference)
 
 @section('content')
-@php $currency = \App\Models\Setting::get('app_currency', 'USD'); @endphp
-
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <a href="{{ route('admin.payments.index') }}" class="btn btn-sm btn-outline-secondary mb-2"><i class="bi bi-arrow-left"></i> Retour</a>
@@ -28,7 +26,7 @@
                 <div class="row g-3">
                     <div class="col-md-6"><div class="text-muted small">Utilisateur</div><div class="fw-semibold">{{ $payment->user?->name }}</div></div>
                     <div class="col-md-6"><div class="text-muted small">Email</div><div>{{ $payment->user?->email }}</div></div>
-                    <div class="col-md-6"><div class="text-muted small">Montant</div><div class="h5 text-primary mb-0">{{ number_format($payment->amount, 2, ',', ' ') }} {{ $currency }}</div></div>
+                    <div class="col-md-6"><div class="text-muted small">Montant</div><div class="h5 text-primary mb-0">{{ format_cdf($payment->amount) }}</div></div>
                     <div class="col-md-6"><div class="text-muted small">Type</div><div>{{ ucfirst($payment->type) }}</div></div>
                     <div class="col-md-6"><div class="text-muted small">Statut</div><div>{{ $payment->status->label() }}</div></div>
                     <div class="col-md-6"><div class="text-muted small">Méthode</div><div>{{ $payment->payment_method ?? '—' }}</div></div>
@@ -52,7 +50,7 @@
                         @foreach ($payment->transactions as $txn)
                         <tr>
                             <td>{{ $txn->reference }}</td>
-                            <td>{{ number_format($txn->amount, 2) }} {{ $currency }}</td>
+                            <td>{{ format_cdf($txn->amount) }}</td>
                             <td><span class="badge bg-{{ $txn->status->badgeClass() }}">{{ $txn->status->label() }}</span></td>
                             <td>{{ $txn->created_at->format('d/m/Y H:i') }}</td>
                         </tr>

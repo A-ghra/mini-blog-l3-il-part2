@@ -11,7 +11,7 @@
         <p>{{ $vehicle->description }}</p>
         <dl class="row small">
             <dt class="col-sm-3">Propriétaire</dt><dd class="col-sm-9">{{ $vehicle->owner->name }}</dd>
-            <dt class="col-sm-3">Prix / jour</dt><dd class="col-sm-9">{{ number_format($vehicle->price_per_day, 2) }} €</dd>
+            <dt class="col-sm-3">Prix / jour</dt><dd class="col-sm-9">{{ format_cdf($vehicle->price_per_day) }}</dd>
             <dt class="col-sm-3">Statut</dt><dd class="col-sm-9">{{ $vehicle->status->label() }}</dd>
             <dt class="col-sm-3">Réservations</dt><dd class="col-sm-9">{{ $vehicle->reservations->count() }}</dd>
         </dl>

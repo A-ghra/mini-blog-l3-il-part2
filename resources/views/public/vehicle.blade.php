@@ -131,11 +131,11 @@
                 <div class="card-body">
                     <div class="text-center mb-4">
                         <div class="display-6 fw-bold text-primary">
-                            {{ number_format($vehicle->price_per_day, 2, ',', ' ') }} €
+                            {{ format_cdf($vehicle->price_per_day) }}
                         </div>
                         <span class="text-muted">par jour</span>
                         <div class="small text-muted mt-1">
-                            Caution : {{ number_format($vehicle->deposit_amount, 2, ',', ' ') }} €
+                            Caution : {{ format_cdf($vehicle->deposit_amount) }}
                         </div>
                     </div>
 

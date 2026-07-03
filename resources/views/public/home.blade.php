@@ -127,7 +127,7 @@
                                     @endif
                                 </p>
                                 <div class="fw-bold text-primary">
-                                    {{ number_format($vehicle->price_per_day, 2, ',', ' ') }} €
+                                    {{ format_cdf($vehicle->price_per_day) }}
                                     <span class="text-muted fw-normal small">/ jour</span>
                                 </div>
                             </div>

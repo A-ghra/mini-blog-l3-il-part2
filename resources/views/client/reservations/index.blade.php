@@ -37,8 +37,8 @@
                             <span class="text-muted">({{ $reservation->days }} j)</span>
                         </td>
                         <td>
-                            <div class="fw-semibold">{{ number_format($reservation->total_amount, 2, ',', ' ') }} €</div>
-                            <div class="small text-muted">Caution : {{ number_format($reservation->deposit_amount, 2, ',', ' ') }} €</div>
+                            <div class="fw-semibold">{{ format_cdf($reservation->total_amount) }}</div>
+                            <div class="small text-muted">Caution : {{ format_cdf($reservation->deposit_amount) }}</div>
                         </td>
                         <td>
                             <span class="badge bg-{{ $reservation->status->badgeClass() }}">{{ $reservation->status->label() }}</span>

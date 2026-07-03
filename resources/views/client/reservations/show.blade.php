@@ -30,11 +30,11 @@
                     </div>
                     <div class="col-sm-6">
                         <div class="text-muted small">Tarif journalier</div>
-                        <div class="fw-semibold">{{ number_format($reservation->daily_rate, 2, ',', ' ') }} €</div>
+                        <div class="fw-semibold">{{ format_cdf($reservation->daily_rate) }}</div>
                     </div>
                     <div class="col-sm-6">
                         <div class="text-muted small">Montant total</div>
-                        <div class="fw-semibold text-primary">{{ number_format($reservation->total_amount, 2, ',', ' ') }} €</div>
+                        <div class="fw-semibold text-primary">{{ format_cdf($reservation->total_amount) }}</div>
                     </div>
                     @if ($reservation->notes)
                         <div class="col-12">
@@ -81,7 +81,7 @@
                                 <tr>
                                     <td>{{ $payment->reference }}</td>
                                     <td>{{ ucfirst($payment->type) }}</td>
-                                    <td>{{ number_format($payment->amount, 2, ',', ' ') }} €</td>
+                                    <td>{{ format_cdf($payment->amount) }}</td>
                                     <td><span class="badge bg-secondary">{{ $payment->status->label() }}</span></td>
                                     <td class="small">{{ $payment->paid_at?->format('d/m/Y H:i') ?? '—' }}</td>
                                 </tr>
@@ -133,7 +133,7 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between mb-2">
                     <span>Caution</span>
-                    <strong>{{ number_format($reservation->deposit_amount, 0, ',', ' ') }} CDF</strong>
+                    <strong>{{ format_cdf($reservation->deposit_amount) }}</strong>
                 </div>
 
                 @if ($reservation->status->value === 'pending')

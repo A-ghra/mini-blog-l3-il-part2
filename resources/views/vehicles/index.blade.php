@@ -103,7 +103,7 @@
                             <div class="small text-muted">{{ $vehicle->title }}</div>
                         </td>
                         <td>{{ $vehicle->year }}</td>
-                        <td class="fw-semibold text-primary">{{ number_format($vehicle->price_per_day, 2, ',', ' ') }} €</td>
+                        <td class="fw-semibold text-primary">{{ format_cdf($vehicle->price_per_day) }}</td>
                         <td><span class="badge bg-{{ $vehicle->status->badgeClass() }}">{{ $vehicle->status->label() }}</span></td>
                         <td>
                             @if ($vehicle->is_available)

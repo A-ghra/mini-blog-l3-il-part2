@@ -12,8 +12,8 @@
         <tr><td>Date de début</td><td>{{ $reservation->start_date->format('d/m/Y') }}</td></tr>
         <tr><td>Date de fin</td><td>{{ $reservation->end_date->format('d/m/Y') }}</td></tr>
         <tr><td>Durée</td><td>{{ $reservation->days }} jour(s)</td></tr>
-        <tr><td>Montant total</td><td><strong>{{ number_format($reservation->total_amount, 2, ',', ' ') }} €</strong></td></tr>
-        <tr><td>Caution</td><td>{{ number_format($reservation->deposit_amount, 2, ',', ' ') }} €</td></tr>
+        <tr><td>Montant total</td><td><strong>{{ format_cdf($reservation->total_amount) }}</strong></td></tr>
+        <tr><td>Caution</td><td>{{ format_cdf($reservation->deposit_amount) }}</td></tr>
         <tr><td>Statut</td><td><strong>{{ $reservation->status->label() }}</strong></td></tr>
     </table>
 </div>

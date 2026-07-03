@@ -90,8 +90,7 @@
                     <tr>
                         <td class="small">{{ $transaction->created_at->format('d/m/Y H:i') }}</td>
                         <td>
-                            {{ number_format($transaction->amount, 2, ',', ' ') }}
-                            {{ $transaction->currency }}
+                            {{ format_cdf($transaction->amount) }}
                         </td>
                         <td>{{ $transaction->phone ?? '—' }}</td>
                         <td>{{ $transaction->provider ?? '—' }}</td>

@@ -3,8 +3,6 @@
 @section('title', 'Modifier paiement')
 
 @section('content')
-@php $currency = \App\Models\Setting::get('app_currency', 'USD'); @endphp
-
 <div class="mb-4">
     <a href="{{ route('admin.payments.show', $payment) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
 </div>
@@ -33,7 +31,7 @@
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">Montant ({{ $currency }})</label>
+                    <label class="form-label">Montant (CDF)</label>
                     <input type="number" step="0.01" min="0.01" name="amount" class="form-control" value="{{ old('amount', $payment->amount) }}" required>
                 </div>
                 <div class="col-md-4">

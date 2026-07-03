@@ -84,7 +84,7 @@ class LabPayService
         $apiPhone = LabPayPhoneService::toLabPayApiFormat($normalizedPhone);
         $operator = $phoneResult['operator'];
         $providerLabel = LabPayPhoneService::label($operator);
-        $currency = (string) config('services.labpay.currency', 'CDF');
+        $currency = \App\Helpers\CurrencyHelper::CODE;
 
         $reference = 'LP-'.strtoupper(Str::random(12));
 

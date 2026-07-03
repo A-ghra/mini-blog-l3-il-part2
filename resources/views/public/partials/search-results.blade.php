@@ -27,7 +27,7 @@
                                 </h2>
                                 <p class="text-muted small mb-2">{{ $vehicle->brand?->name }} · {{ $vehicle->model }} ({{ $vehicle->year }})</p>
                                 <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> {{ $vehicle->city }}</p>
-                                <div class="fw-bold text-primary">{{ number_format($vehicle->price_per_day, 2, ',', ' ') }} € / jour</div>
+                                <div class="fw-bold text-primary">{{ format_cdf($vehicle->price_per_day) }} / jour</div>
                                 <a href="{{ route('catalog.show', $vehicle) }}" class="btn btn-sm btn-outline-primary mt-2">Voir détails</a>
                             </div>
                         </div>

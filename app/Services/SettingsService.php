@@ -40,7 +40,7 @@ class SettingsService
     public function seedDefaults(): void
     {
         $defaults = [
-            ['key' => 'app_currency', 'value' => 'USD', 'group' => 'general', 'label' => 'Devise', 'type' => 'string'],
+            ['key' => 'app_currency', 'value' => 'CDF', 'group' => 'general', 'label' => 'Devise', 'type' => 'string'],
             ['key' => 'mail_from_name', 'value' => config('app.name'), 'group' => 'email', 'label' => 'Nom expéditeur email', 'type' => 'string'],
             ['key' => 'mail_from_address', 'value' => config('mail.from.address'), 'group' => 'email', 'label' => 'Email expéditeur', 'type' => 'string'],
             ['key' => 'labpay_enabled', 'value' => '1', 'group' => 'payment', 'label' => 'LabPay activé', 'type' => 'boolean'],

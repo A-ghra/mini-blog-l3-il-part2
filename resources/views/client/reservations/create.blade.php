@@ -20,11 +20,11 @@
                 <hr>
                 <div class="d-flex justify-content-between">
                     <span>Prix / jour</span>
-                    <strong class="text-primary">{{ number_format($vehicle->price_per_day, 2, ',', ' ') }} €</strong>
+                    <strong class="text-primary">{{ format_cdf($vehicle->price_per_day) }}</strong>
                 </div>
                 <div class="d-flex justify-content-between mt-2">
                     <span>Caution</span>
-                    <strong>{{ number_format($vehicle->deposit_amount, 2, ',', ' ') }} €</strong>
+                    <strong>{{ format_cdf($vehicle->deposit_amount) }}</strong>
                 </div>
             </div>
         </div>

@@ -65,8 +65,8 @@
                     <span class="badge bg-{{ $vehicle->status->badgeClass() }}">{{ $vehicle->status->label() }}</span>
                     <span class="badge bg-{{ $vehicle->is_available ? 'success' : 'secondary' }}">{{ $vehicle->is_available ? 'Disponible' : 'Indisponible' }}</span>
                 </div>
-                <div class="display-6 fw-bold text-primary mb-1">{{ number_format($vehicle->price_per_day, 2, ',', ' ') }} €</div>
-                <div class="text-muted small mb-3">par jour · Caution {{ number_format($vehicle->deposit_amount, 2, ',', ' ') }} €</div>
+                <div class="display-6 fw-bold text-primary mb-1">{{ format_cdf($vehicle->price_per_day) }}</div>
+                <div class="text-muted small mb-3">par jour · Caution {{ format_cdf($vehicle->deposit_amount) }}</div>
 
                 <hr>
                 <h3 class="h6 fw-semibold">Propriétaire</h3>

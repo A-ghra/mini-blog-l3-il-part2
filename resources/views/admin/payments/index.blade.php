@@ -3,8 +3,6 @@
 @section('title', 'Paiements')
 
 @section('content')
-@php $currency = \App\Models\Setting::get('app_currency', 'USD'); @endphp
-
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="h3 mb-0">Paiements</h1>
     <div class="d-flex gap-2">
@@ -17,7 +15,7 @@
     <div class="col-md-3"><div class="card border-0 shadow-sm"><div class="card-body text-center"><div class="text-muted small">Total</div><div class="h4 mb-0">{{ $stats['total'] }}</div></div></div></div>
     <div class="col-md-3"><div class="card border-0 shadow-sm"><div class="card-body text-center"><div class="text-muted small">Complétés</div><div class="h4 text-success mb-0">{{ $stats['completed'] }}</div></div></div></div>
     <div class="col-md-3"><div class="card border-0 shadow-sm"><div class="card-body text-center"><div class="text-muted small">En attente</div><div class="h4 text-warning mb-0">{{ $stats['pending'] }}</div></div></div></div>
-    <div class="col-md-3"><div class="card border-0 shadow-sm"><div class="card-body text-center"><div class="text-muted small">Revenus</div><div class="h4 text-primary mb-0">{{ number_format($stats['revenue'], 0, ',', ' ') }} {{ $currency }}</div></div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm"><div class="card-body text-center"><div class="text-muted small">Revenus</div><div class="h4 text-primary mb-0">{{ format_cdf($stats['revenue']) }}</div></div></div></div>
 </div>
 
 <div class="card border-0 shadow-sm mb-4">
@@ -87,7 +85,7 @@
                         <div>{{ $payment->user?->name ?? '—' }}</div>
                         <div class="small text-muted">{{ $payment->user?->email }}</div>
                     </td>
-                    <td>{{ number_format($payment->amount, 2, ',', ' ') }} {{ $currency }}</td>
+                    <td>{{ format_cdf($payment->amount) }}</td>
                     <td>{{ ucfirst($payment->type) }}</td>
                     <td>
                         @php

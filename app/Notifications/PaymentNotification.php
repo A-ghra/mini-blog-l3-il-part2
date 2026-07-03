@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Helpers\CurrencyHelper;
 use App\Models\Payment;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -22,7 +23,7 @@ class PaymentNotification extends Notification
     {
         return (new MailMessage)
             ->subject('Paiement confirmé')
-            ->line('Votre paiement de '.$this->payment->amount.' USD a été confirmé.')
+            ->line('Votre paiement de '.CurrencyHelper::format($this->payment->amount).' a été confirmé.')
             ->line('Référence: '.$this->payment->reference);
     }
 

@@ -73,16 +73,16 @@
             <tr>
                 <td>Location — {{ $reservation->vehicle->title }} ({{ $reservation->vehicle->brand?->name }} {{ $reservation->vehicle->model }})</td>
                 <td>{{ $reservation->days }} jour(s)</td>
-                <td>{{ number_format($reservation->daily_rate, 2, ',', ' ') }} €</td>
-                <td>{{ number_format($reservation->total_amount, 2, ',', ' ') }} €</td>
+                <td>{{ format_cdf($reservation->daily_rate) }}</td>
+                <td>{{ format_cdf($reservation->total_amount) }}</td>
             </tr>
             <tr class="total-row">
                 <td colspan="3" style="text-align:right;">Total HT</td>
-                <td>{{ number_format($reservation->total_amount, 2, ',', ' ') }} €</td>
+                <td>{{ format_cdf($reservation->total_amount) }}</td>
             </tr>
             <tr>
                 <td colspan="3" style="text-align:right;">Caution (non incluse)</td>
-                <td>{{ number_format($reservation->deposit_amount, 2, ',', ' ') }} €</td>
+                <td>{{ format_cdf($reservation->deposit_amount) }}</td>
             </tr>
         </tbody>
     </table>
@@ -103,7 +103,7 @@
                     <tr>
                         <td>{{ $payment->reference }}</td>
                         <td>{{ ucfirst($payment->type) }}</td>
-                        <td>{{ number_format($payment->amount, 2, ',', ' ') }} €</td>
+                        <td>{{ format_cdf($payment->amount) }}</td>
                         <td>{{ $payment->status->label() }}</td>
                     </tr>
                 @endforeach
